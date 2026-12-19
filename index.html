@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AetherSong: original music for every zone of WoW: Forever</title>
+<meta name="description" content="AetherSong is a free WoW: Forever add-on that gives every zone, town, dungeon and raid its own orchestral music: 675 tracks, about 29 hours.">
+<meta property="og:title" content="Fantasy Glass: AetherSong">
+<meta property="og:description" content="Original orchestral music for every zone, town, dungeon and raid of WoW: Forever. 675 tracks, about 29 hours. Free.">
+<meta property="og:image" content="https://aethersong.fantasyglassui.com/og.jpg">
+<meta property="og:url" content="https://aethersong.fantasyglassui.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+:root {
+  --night: #0B1324;
+  --night-deep: #070C18;
+  --aether: #73D1FF;
+  --frost: #E8F1FB;
+  --mist: #9FB3CC;
+  --gold: #FFD161;
+  --glass: rgba(16, 28, 52, 0.62);
+  --edge: rgba(115, 209, 255, 0.28);
+  --display: "Cinzel", Georgia, serif;
+  --body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  /* one tint per family of zones */
+  --north: #A9CBEB;
+  --scarred: #E58B63;
+  --pastoral: #C9DD8A;
+  --sylvan: #B9A7F2;
+  --wilds: #E9C36A;
+  --shadow: #8FB8A8;
+  --moments: #FFD161;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: radial-gradient(1100px 620px at 80% -6%, rgba(115, 209, 255, 0.11), transparent 60%), var(--night);
+  color: var(--frost);
+  font-family: var(--body);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+a { color: var(--aether); }
+a:hover { color: #B8E8FF; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+@media (max-width: 600px) { .wrap { padding: 0 18px; } }
+
+.maker { background: rgba(7, 12, 24, 0.85); border-bottom: 1px solid rgba(115, 209, 255, 0.14); font-size: 0.92rem; color: var(--mist); }
+.maker .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding-top: 8px; padding-bottom: 8px; }
+.maker strong { color: var(--frost); }
+.maker a { text-decoration: none; font-weight: 500; }
+.maker a:hover { text-decoration: underline; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 0; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--frost); }
+.brand img { width: 44px; height: 44px; }
+.brand span { font-family: var(--display); font-weight: 600; font-size: 1.35rem; letter-spacing: 0.02em; }
+.top nav { display: flex; gap: 24px; flex-wrap: wrap; }
+.top nav a { color: var(--mist); text-decoration: none; font-weight: 500; }
+.top nav a:hover { color: var(--frost); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border-radius: 10px;
+  font-family: var(--body); font-weight: 700; font-size: 1.05rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+.btn-main { background: var(--aether); color: var(--night-deep); }
+.btn-main:hover { background: #A6E2FF; color: var(--night-deep); }
+.btn-line { background: transparent; color: var(--gold); border-color: rgba(255, 209, 97, 0.7); }
+.btn-line:hover { background: rgba(255, 209, 97, 0.12); color: var(--gold); }
+
+/* ---------------------------------------------------------------- hero */
+.hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; padding: 40px 0 96px; }
+.hero h1 { font-family: var(--display); font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.1rem); line-height: 1.08; margin: 0 0 22px; }
+.hero .lede { font-size: 1.3rem; color: var(--mist); max-width: 30em; margin: 0 0 30px; }
+.ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero .small { font-size: 0.98rem; color: var(--mist); margin-top: 16px; }
+@media (max-width: 920px) { .hero { grid-template-columns: 1fr; gap: 40px; padding-bottom: 64px; } }
+
+/* The listening atlas: the one bold piece of the page */
+.atlas { position: relative; border: 1px solid var(--edge); border-radius: 22px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(20, 36, 66, 0.78), rgba(9, 16, 32, 0.9)); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+.atlas-stage { position: relative; height: 210px; border-bottom: 1px solid rgba(115, 209, 255, 0.16); }
+.atlas-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.atlas-now { position: absolute; left: 24px; right: 24px; bottom: 18px; }
+.atlas-now .place { font-family: var(--display); font-size: 1.9rem; font-weight: 600; line-height: 1.1; }
+.atlas-now .song { color: var(--mist); font-style: italic; }
+.atlas-now .hint { color: var(--mist); }
+.atlas-body { display: grid; grid-template-columns: 210px minmax(0, 1fr); min-height: 300px; }
+.fams { list-style: none; margin: 0; padding: 10px 0; border-right: 1px solid rgba(115, 209, 255, 0.12); }
+.fams button { width: 100%; text-align: left; background: none; border: 0; color: var(--mist); font: 500 1.02rem/1.25 var(--body);
+  padding: 10px 18px 10px 22px; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+.fams button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--tint); flex: none; opacity: 0.55; }
+.fams button:hover { color: var(--frost); }
+.fams button[aria-selected="true"] { color: var(--frost); background: rgba(115, 209, 255, 0.07); }
+.fams button[aria-selected="true"]::before { opacity: 1; box-shadow: 0 0 10px var(--tint); }
+.fam-panel { padding: 18px 22px 20px; }
+.fam-panel p { margin: 0 0 14px; color: var(--mist); font-size: 1.02rem; }
+.tracks { list-style: none; margin: 0; padding: 0; }
+.tracks button { width: 100%; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 12px; text-align: left;
+  background: none; border: 0; border-top: 1px solid rgba(115, 209, 255, 0.1); color: var(--frost); padding: 11px 4px; cursor: pointer; font: inherit; }
+.tracks li:first-child button { border-top: 0; }
+.tracks button:hover .t-place { color: #fff; }
+.t-icon { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--tint); display: grid; place-items: center; color: var(--tint); }
+.t-icon svg { width: 13px; height: 13px; fill: currentColor; }
+.t-place { font-weight: 700; }
+.t-song { color: var(--mist); font-style: italic; font-size: 0.98rem; }
+.tracks button.playing .t-icon { background: var(--tint); color: var(--night-deep); }
+@media (max-width: 640px) {
+  .atlas-body { grid-template-columns: 1fr; }
+  .fams { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid rgba(115, 209, 255, 0.12); padding: 6px; }
+  .fams button { white-space: nowrap; padding: 8px 12px; }
+}
+
+/* ---------------------------------------------------------------- sections */
+section { padding: 72px 0; }
+h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.15; margin: 0 0 14px; }
+.intro { color: var(--mist); max-width: 40em; margin: 0 0 40px; font-size: 1.2rem; }
+
+/* families: rows with a tinted rule, not cards */
+.family { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px; padding: 26px 0; border-top: 1px solid rgba(115, 209, 255, 0.14); }
+.family:last-child { border-bottom: 1px solid rgba(115, 209, 255, 0.14); }
+.family h3 { font-family: var(--display); font-size: 1.45rem; font-weight: 600; margin: 0 0 6px; display: flex; align-items: center; gap: 12px; }
+.family h3::before { content: ""; width: 26px; height: 3px; border-radius: 2px; background: var(--tint); }
+.family .where { color: var(--mist); font-size: 1rem; margin: 0; }
+.family .how { margin: 0; max-width: 36em; }
+.family .listen { margin-top: 10px; background: none; border: 0; padding: 0; color: var(--tint); font: 700 1rem var(--body); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) { .family { grid-template-columns: 1fr; gap: 10px; } }
+
+.moments { columns: 2 320px; column-gap: 48px; margin: 0; padding: 0; list-style: none; }
+.moments li { break-inside: avoid; padding: 0 0 18px; }
+.moments b { color: var(--gold); font-weight: 700; }
+
+/* packs table */
+.packs { width: 100%; border-collapse: collapse; font-size: 1.02rem; }
+.packs th { text-align: left; font-weight: 500; color: var(--mist); padding: 0 14px 10px 0; border-bottom: 1px solid rgba(115, 209, 255, 0.3); }
+.packs td { padding: 14px 14px 14px 0; border-bottom: 1px solid rgba(115, 209, 255, 0.12); vertical-align: top; }
+.packs td:first-child { font-weight: 700; width: 25%; }
+.packs td.size { white-space: nowrap; color: var(--mist); }
+.packs td:last-child { white-space: nowrap; }
+@media (max-width: 600px) { .top nav { gap: 6px 18px; } }
+.packs tr.core td { background: rgba(255, 209, 97, 0.05); }
+.packs tr.core td:first-child { color: var(--gold); }
+.packs .covers { color: var(--mist); }
+@media (max-width: 760px) {
+  .packs thead { display: none; }
+  .packs tr { display: block; padding: 14px 0; border-bottom: 1px solid rgba(115, 209, 255, 0.12); }
+  .packs td { display: block; border: 0; padding: 2px 0; width: auto !important; }
+}
+
+/* features */
+.feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 56px; }
+.feats h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 600; margin: 0 0 6px; }
+.feats p { margin: 0; color: var(--mist); }
+.feats code, .steps code, details code { font-size: 0.92em; background: rgba(115, 209, 255, 0.1); padding: 1px 6px; border-radius: 5px; color: var(--frost); }
+@media (max-width: 760px) { .feats { grid-template-columns: 1fr; } }
+
+.window { margin: 0 0 44px; border: 1px solid var(--edge); border-radius: 16px; overflow: hidden; background: var(--night-deep); }
+.window img { display: block; width: 100%; height: auto; }
+
+.steps { counter-reset: s; list-style: none; margin: 0; padding: 0; max-width: 46em; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 16px; padding: 0 0 24px; }
+.steps li::before { content: counter(s); font-family: var(--display); font-size: 1.6rem; color: var(--gold); line-height: 1.2; }
+.steps b { display: block; }
+.steps span { color: var(--mist); }
+
+details { border-top: 1px solid rgba(115, 209, 255, 0.14); padding: 16px 0; max-width: 50em; }
+details:last-of-type { border-bottom: 1px solid rgba(115, 209, 255, 0.14); }
+summary { cursor: pointer; font-weight: 700; font-size: 1.12rem; }
+details p { color: var(--mist); margin: 10px 0 0; }
+
+.family-of { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.family-of a { display: block; text-decoration: none; color: var(--frost); padding: 20px 0 0; border-top: 2px solid rgba(115, 209, 255, 0.3); }
+.family-of a:hover { border-top-color: var(--aether); }
+.family-of b { font-family: var(--display); font-size: 1.2rem; display: block; margin-bottom: 4px; }
+.family-of span { color: var(--mist); font-size: 1rem; }
+@media (max-width: 760px) { .family-of { grid-template-columns: 1fr; } }
+
+footer { padding: 48px 0 60px; color: var(--mist); font-size: 0.98rem; border-top: 1px solid rgba(115, 209, 255, 0.14); }
+footer .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; }
+footer p { margin: 0 0 8px; max-width: 46em; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="maker"><div class="wrap">
+  <span>Part of the <strong>Fantasy Glass</strong> family by DustyMouse</span>
+  <span><a href="https://fantasyglassui.com/">Fantasy Glass UI</a> &nbsp; <a href="https://aetherguide.fantasyglassui.com/">AetherGuide</a> &nbsp; <a href="https://www.curseforge.com/wow/addons/fantasy-glass-aethersong">CurseForge</a></span>
+</div></div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="AetherSong home"><img src="logo.png" alt="" width="44" height="44"><span>AetherSong</span></a>
+    <nav aria-label="Sections">
+      <a href="#sound">The music</a>
+      <a href="#packs">Packs</a>
+      <a href="#features">In the game</a>
+      <a href="#install">Install</a>
+      <a href="#questions">Questions</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Every zone of Azeroth, with music of its own.</h1>
+        <p class="lede">AetherSong is a free WoW: Forever add-on with an original orchestral soundtrack: 675 tracks, about 29 hours, for every zone, town, dungeon and raid, and the moments in between.</p>
+        <div class="ctas">
+          <a class="btn btn-main" href="https://www.curseforge.com/wow/addons/fantasy-glass-aethersong">Get AetherSong free</a>
+          <a class="btn btn-line" href="#packs">Choose music packs</a>
+        </div>
+        <p class="small">For WoW: Forever 1.60. Install the core, then only the packs you want.</p>
+      </div>
+
+      <div class="atlas" id="atlas" aria-label="Listen to AetherSong">
+        <div class="atlas-stage">
+          <canvas id="viz" aria-hidden="true"></canvas>
+          <div class="atlas-now" aria-live="polite">
+            <div class="place" id="nowPlace">Pick a place to listen</div>
+            <div class="hint" id="nowSong">30-second excerpts, straight from the add-on</div>
+          </div>
+        </div>
+        <div class="atlas-body">
+          <div class="fams" role="tablist" aria-label="Kinds of place" id="fams"></div>
+          <div class="fam-panel" role="tabpanel" id="famPanel"></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="sound">
+      <h2>Each kind of place has its own sound</h2>
+      <p class="intro">The music follows each place's lore, after the way Jeremy Soule scored Skyrim, Oblivion and Morrowind: long, slow melodies, open harmony, and only a few instruments at a time. There are no wind, water or bird sounds, so the game's own ambience plays underneath.</p>
+      <div id="families"></div>
+    </section>
+
+    <section id="moments">
+      <h2>And the moments in between</h2>
+      <p class="intro">The core add-on follows what you're doing, not only where you are.</p>
+      <ul class="moments">
+        <li><b>Combat</b> in five styles: noble, dark, tribal, dwarven and arcane, matched to where you are.</li>
+        <li><b>Boss fights</b> for every dungeon and raid, and a victory cue when the boss falls.</li>
+        <li><b>Iconic bosses</b> with their own themes: Ragnaros, Onyxia, Nefarian, Hakkar, Ossirian, C'Thun and Kel'Thuzad.</li>
+        <li><b>World PvP</b> when you fight an enemy-faction player you have targeted, outside instances and sanctuaries.</li>
+        <li><b>Stealth</b>: a hushed piece while you're stealthed.</li>
+        <li><b>Fishing and cooking</b>: a fireside tune by the water or at your Cooking window.</li>
+        <li><b>The Darkmoon Faire</b>: a carnival waltz on the faire grounds.</li>
+        <li><b>Capital fanfares</b> the first time you reach each capital in a session.</li>
+        <li><b>Flight</b> over the Eastern Kingdoms and Kalimdor, and <b>spirit music</b> while you're a ghost.</li>
+        <li><b>Inns</b>, <b>nocturnes</b> at night and <b>holiday music</b> for Winter Veil, Hallow's End and the Lunar Festival.</li>
+      </ul>
+    </section>
+
+    <section id="packs">
+      <h2>Install only what you want</h2>
+      <p class="intro">The core is required. Each music pack is its own add-on folder, every file is under 100 MB, and anywhere without its pack simply keeps Blizzard's music.</p>
+      <table class="packs">
+        <thead><tr><th>Package</th><th>What it covers</th><th>Size</th><th><span class="vh">Download</span></th></tr></thead>
+        <tbody id="packRows"></tbody>
+      </table>
+    </section>
+
+    <section id="features">
+      <h2>Inside the game</h2>
+      <p class="intro">Type <code>/fgsong</code> to open the AetherSong window. A small player bar near the bottom of the screen shows what's playing.</p>
+      <div class="feats">
+        <div><h3>Every song in one list</h3><p>Search all 675 tracks, play any of them now, queue one next, or add it to a playlist.</p></div>
+        <div><h3>Skip, favourite, never again</h3><p>Favourites play twice as often. Anything set to never play stays silent, and you can undo it any time.</p></div>
+        <div><h3>Your own playlists</h3><p>Play a playlist in one zone instead of its music, or pin it so it follows you everywhere. Share it with friends as a text string.</p></div>
+        <div><h3>Quiet mode</h3><p>Pads and drones only, with no melody and no drums, for long sessions.</p></div>
+        <div><h3>Blend with Blizzard's music</h3><p>Choose anything from all AetherSong to just a touch of it.</p></div>
+        <div><h3>Listen with your group</h3><p>Hear what your party or raid leader is hearing. It pauses inside dungeons and raids, where add-ons can't message other players.</p></div>
+        <div><h3>Its own volume</h3><p>Set AetherSong as a share of your Music volume. Your own setting comes back on logout, and even after a crash.</p></div>
+        <div><h3>Fits the rest of your UI</h3><p>Key bindings, a minimap button and a feed for Titan Panel and other display add-ons. With Fantasy Glass UI it follows your accent colour.</p></div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Install</h2>
+      <ol class="steps">
+        <li><div><b>Get the core from CurseForge.</b><span>Use the CurseForge app, or download <code>FantasyGlass_AetherSong</code> and put it in the <code>Interface/AddOns</code> folder of your WoW: Forever installation.</span></div></li>
+        <li><div><b>Add the music packs you want.</b><span>Each pack is its own folder next to the core. Start with the places you play most.</span></div></li>
+        <li><div><b>Restart the game completely.</b><span>WoW only finds new music files at launch, so a <code>/reload</code> isn't enough after installing or updating.</span></div></li>
+      </ol>
+    </section>
+
+    <section id="questions">
+      <h2>Questions</h2>
+      <details><summary>Is it free?</summary><p>Yes. The core and every music pack are free on CurseForge.</p></details>
+      <details><summary>Does it replace the game's sounds?</summary><p>Only the music. AetherSong has no wind, water or bird sounds, so the game's own ambience keeps playing underneath.</p></details>
+      <details><summary>Will it slow my game down?</summary><p>No. The music is ordinary Ogg files that WoW plays itself, and the add-on only acts when you change place or something happens.</p></details>
+      <details><summary>A place stays silent. What do I do?</summary><p>Type <code>/fgsong where</code> to see which pack covers it. If you have that pack, post the output of <code>/fgsong report</code> in a comment on CurseForge.</p></details>
+      <details><summary>Does it work in other languages?</summary><p>Yes. Places are matched by map number as well as by name, and the add-on is translated into German, French, Spanish, Russian, Korean and Chinese.</p></details>
+      <details><summary>Who made the music?</summary><p>It was composed for AetherSong and played with recorded orchestral instruments from Sonatina Symphonic Orchestra and VSCO-2 Community Edition.</p></details>
+    </section>
+
+    <section aria-labelledby="more">
+      <h2 id="more">More from the Fantasy Glass family</h2>
+      <div class="family-of">
+        <a href="https://fantasyglassui.com/"><b>Fantasy Glass UI</b><span>The whole interface in glass, fantasy and celestial themes.</span></a>
+        <a href="https://aetherguide.fantasyglassui.com/"><b>AetherGuide</b><span>Every quest, in the right order.</span></a>
+        <a href="https://fantasyglassui.com/"><b>Warcrest</b><span>Also from DustyMouse.</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="cols">
+      <div>
+        <p>Fantasy Glass: AetherSong is made by DustyMouse. It is not made by or affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
+        <p>Instrument recordings: Sonatina Symphonic Orchestra by Mattias Westlund and contributors (CC Sampling Plus 1.0) and VSCO-2 Community Edition by Versilian Studios (CC0). Lore research: Warcraft Wiki.</p>
+      </div>
+      <p><a href="https://www.curseforge.com/wow/addons/fantasy-glass-aethersong">AetherSong on CurseForge</a></p>
+    </div>
+  </footer>
+</div>
+
+<script>
+const TRACKS = {"north": [{"place": "Dun Morogh", "title": "Hidden Light", "src": "audio/dun_morogh_02.mp3"}, {"place": "Ironforge", "title": "Last Echoes", "src": "audio/ironforge_05.mp3"}, {"place": "Loch Modan", "title": "Silent Watch", "src": "audio/loch_modan_01.mp3"}], "scarred": [{"place": "Burning Steppes", "title": "Wandering Pines", "src": "audio/burning_steppes_02.mp3"}, {"place": "Blasted Lands", "title": "Silent Stones", "src": "audio/blasted_lands_01.mp3"}, {"place": "Arathi Highlands", "title": "Morning Paths", "src": "audio/arathi_highlands_01.mp3"}], "pastoral": [{"place": "Elwynn Forest", "title": "Grey Bells", "src": "audio/elwynn_forest_01.mp3"}, {"place": "Westfall", "title": "Shining Light", "src": "audio/westfall_01.mp3"}, {"place": "Mulgore", "title": "Sunken Stones", "src": "audio/mulgore_01.mp3"}], "sylvan": [{"place": "Teldrassil", "title": "Moonlit Dreams", "src": "audio/teldrassil_02.mp3"}, {"place": "Moonglade", "title": "Cold Skies", "src": "audio/moonglade_01.mp3"}, {"place": "Mount Hyjal", "title": "Moonlit Bells", "src": "audio/mount_hyjal_04.mp3"}], "wilds": [{"place": "The Barrens", "title": "Golden Embers", "src": "audio/the_barrens_01.mp3"}, {"place": "Stranglethorn Vale", "title": "Last Bells", "src": "audio/stranglethorn_vale_01.mp3"}, {"place": "Tanaris", "title": "Shining Light", "src": "audio/tanaris_01.mp3"}], "shadow": [{"place": "Duskwood", "title": "Golden Light", "src": "audio/duskwood_01.mp3"}, {"place": "Tirisfal Glades", "title": "Old Vows", "src": "audio/tirisfal_glades_01.mp3"}, {"place": "Swamp of Sorrows", "title": "Sunken Crowns", "src": "audio/swamp_of_sorrows_01.mp3"}], "moments": [{"place": "Ragnaros", "title": "By Fire Be Purged", "src": "audio/boss_ragnaros_01.mp3"}, {"place": "Dwarven combat", "title": "Bright Bells", "src": "audio/combat_dwarf_01.mp3"}, {"place": "The inn", "title": "Deep Spires", "src": "audio/tavern_03.mp3"}]};
+const FAMILIES = [
+  { id: "north", name: "Dwarven and northern", where: "Dun Morogh, Ironforge, Loch Modan, Wetlands, Alterac Mountains, Searing Gorge, Blackrock Mountain, the Hinterlands, Alterac Valley",
+    how: "Low horns, trombones and tuba over walking low strings, deep drum swells and cold, high string harmonics. A deep male chant carries some melodies. Ironforge and Searing Gorge ring with anvils." },
+  { id: "scarred", name: "Battle-scarred", where: "Burning Steppes, Blasted Lands, Badlands, Arathi Highlands, both Plaguelands, Felwood, Desolace, Silithus, Hillsbrad, Stonetalon",
+    how: "The sound of aftermath: dark drones, trembling low strings, a lone horn or violin lament, war drums far away and a wordless choir. The Plaguelands toll a funeral bell." },
+  { id: "pastoral", name: "Heartlands", where: "Elwynn Forest, Westfall, Redridge Mountains, Mulgore, Riverglades, and Stormwind's hymns",
+    how: "Warm woodwinds, harp and open string chords. Westfall's fiddle is wearier, and Mulgore has a soft earth drum." },
+  { id: "sylvan", name: "Night elf lands", where: "Teldrassil, Darnassus, Darkshore, Ashenvale, Moonglade, Feralas, Azshara, Mount Hyjal, Shen'dralas, Winterspring, Zephras Isle, Dalaran",
+    how: "Alto flute, celeste, harp and glassy string harmonics, with soft, distant voices. No drums, except far-off ones over war-torn Ashenvale." },
+  { id: "wilds", name: "Steppe, jungle and desert", where: "Durotar, Orgrimmar, The Barrens, Thunder Bluff, Thousand Needles, Stranglethorn Vale, Darkspear Islands, Un'Goro Crater, Tanaris",
+    how: "Frame drums, low winds and plucked strings. Orgrimmar marches to war drums, Thunder Bluff keeps a slow earth beat, and Tanaris shimmers in desert modes." },
+  { id: "shadow", name: "Haunted and marsh", where: "Duskwood, Tirisfal Glades, Silverpine Forest, Undercity, Deadwind Pass, Swamp of Sorrows, Dustwallow Marsh",
+    how: "Duskwood has a hushed, detuned ghost choir. The Forsaken lands get a lone violin lament and tolling bells, and the marshes a murky bass clarinet." },
+  { id: "moments", name: "Moments", where: "Combat, boss fights, victory, inns, flight, stealth and more",
+    how: "Music that follows what you're doing. Try Ragnaros, a dwarven fight, or a quiet tune at the inn." }
+];
+const PACKS = [
+  { id: 1883827, name: "Core (required)", covers: "The AetherSong window, player bar and settings, with combat, boss, victory, inn, flight, stealth, world PvP, fishing, Darkmoon Faire, spirit and fanfare music", mb: 62, core: true },
+  { id: 1883833, name: "Stormwind & the South", covers: "Elwynn Forest, Stormwind City, Westfall, Redridge Mountains, Duskwood, Deadwind Pass, Stranglethorn Vale, Swamp of Sorrows, Blasted Lands, Deeprun Tram", mb: 78 },
+  { id: 1883835, name: "Khaz Modan & Riverglades", covers: "Dun Morogh, Ironforge, Loch Modan, Wetlands, Badlands, Searing Gorge, Burning Steppes, Blackrock Mountain, Riverglades", mb: 76 },
+  { id: 1883837, name: "Lordaeron", covers: "Tirisfal Glades, Undercity, Silverpine Forest, Hillsbrad Foothills, Alterac Mountains, Dalaran, Arathi Highlands, The Hinterlands, both Plaguelands", mb: 85 },
+  { id: 1883838, name: "Northern Kalimdor & Hyjal", covers: "Teldrassil, Darnassus, Darkshore, Ashenvale, Stonetalon Mountains, Moonglade, Felwood, Azshara, Winterspring, Mount Hyjal", mb: 85 },
+  { id: 1883839, name: "Durotar, Mulgore & the Barrens", covers: "Durotar, Orgrimmar, Mulgore, Thunder Bluff, The Barrens", mb: 42 },
+  { id: 1883841, name: "Southern Kalimdor & Shen'dralas", covers: "Thousand Needles, Desolace, Shen'dralas, Feralas, Dustwallow Marsh, Tanaris, Un'Goro Crater, Silithus", mb: 70 },
+  { id: 1883842, name: "Zephras Isle & Battlegrounds", covers: "Zephras Isle, Darkspear Islands, Warsong Gulch, Arathi Basin, Alterac Valley", mb: 46 },
+  { id: 1883843, name: "Dungeons of the Eastern Kingdoms", covers: "17 dungeons, from The Deadmines to Stratholme, plus the Forever dungeons", mb: 82 },
+  { id: 1883844, name: "Dungeons of Kalimdor", covers: "11 dungeons, from Ragefire Chasm to Dire Maul, plus the Forever dungeons", mb: 54 },
+  { id: 1883845, name: "Raids", covers: "Molten Core, Onyxia's Lair, Blackwing Lair, Zul'Gurub, both Ahn'Qiraj raids, Naxxramas, Hyjal Summit, Barrow Deeps, and the iconic boss themes", mb: 50 },
+  { id: 1883846, name: "Towns of the Eastern Kingdoms", covers: "22 towns, from Booty Bay and Goldshire to Tarren Mill and Aerie Peak", mb: 62 },
+  { id: 1883847, name: "Towns of Kalimdor", covers: "18 towns, from Gadgetzan and Ratchet to Astranaar and the Crossroads", mb: 51 },
+  { id: 1883848, name: "Nocturnes", covers: "A night piece for every zone", mb: 98 },
+  { id: 1883849, name: "Quiet mode", covers: "A melody-free piece for every zone", mb: 93 },
+  { id: 1883852, name: "Holiday music", covers: "Winter Veil, Hallow's End and the Lunar Festival", mb: 18 }
+];
+
+const $ = (s, el = document) => el.querySelector(s);
+const PLAY = '<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg>';
+const PAUSE = '<svg viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>';
+const tint = id => getComputedStyle(document.documentElement).getPropertyValue("--" + id).trim();
+
+// packs table
+$("#packRows").innerHTML = PACKS.map(p => `<tr class="${p.core ? "core" : ""}"><td>${p.name}</td><td class="covers">${p.covers}</td><td class="size">${p.mb} MB</td>
+  <td><a href="https://www.curseforge.com/projects/${p.id}">Get it<span class="vh"> on CurseForge: ${p.name}</span></a></td></tr>`).join("");
+
+// family rows
+$("#families").innerHTML = FAMILIES.filter(f => f.id !== "moments").map(f => `<div class="family" style="--tint: var(--${f.id})">
+  <div><h3>${f.name}</h3><p class="where">${f.where}</p></div>
+  <div><p class="how">${f.how}</p><button class="listen" data-fam="${f.id}">Listen to ${f.name.toLowerCase()}</button></div></div>`).join("");
+
+// atlas
+const audio = new Audio();
+audio.preload = "none";
+let current = null, ctx = null, analyser = null, data = null, famNow = "north";
+
+function selectFam(id, focus) {
+  famNow = id;
+  const fam = FAMILIES.find(f => f.id === id);
+  document.querySelectorAll(".fams button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.fam === id)));
+  const panel = $("#famPanel");
+  panel.style.setProperty("--tint", `var(--${id})`);
+  panel.innerHTML = `<p>${fam.how}</p><ul class="tracks">${TRACKS[id].map((t, i) =>
+    `<li><button data-fam="${id}" data-i="${i}" class="${current && current.src === t.src ? "playing" : ""}" aria-label="Play ${t.place}, ${t.title}">
+      <span class="t-icon">${current && current.src === t.src && !audio.paused ? PAUSE : PLAY}</span>
+      <span><span class="t-place">${t.place}</span><br><span class="t-song">${t.title}</span></span></button></li>`).join("")}</ul>`;
+  if (focus) $("#famPanel button")?.focus();
+}
+$("#fams").innerHTML = FAMILIES.map(f => `<button role="tab" data-fam="${f.id}" style="--tint: var(--${f.id})" aria-controls="famPanel">${f.name}</button>`).join("");
+$("#fams").addEventListener("click", e => { const b = e.target.closest("button"); if (b) selectFam(b.dataset.fam); });
+$("#fams").addEventListener("keydown", e => {
+  if (!["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  e.preventDefault();
+  const ids = FAMILIES.map(f => f.id), d = (e.key === "ArrowDown" || e.key === "ArrowRight") ? 1 : -1;
+  const next = ids[(ids.indexOf(famNow) + d + ids.length) % ids.length];
+  selectFam(next); $(`.fams button[data-fam="${next}"]`).focus();
+});
+$("#famPanel").addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  play(b.dataset.fam, +b.dataset.i);
+});
+$("#families").addEventListener("click", e => {
+  const b = e.target.closest(".listen"); if (!b) return;
+  selectFam(b.dataset.fam);
+  $("#atlas").scrollIntoView({ block: "center" });
+  play(b.dataset.fam, 0);
+});
+
+function play(fam, i) {
+  const t = TRACKS[fam][i];
+  if (current && current.src === t.src) {
+    if (audio.paused) audio.play(); else audio.pause();
+  } else {
+    current = { ...t, fam };
+    audio.src = t.src;
+    audio.play().catch(() => {});
+    $("#nowPlace").textContent = t.place;
+    $("#nowSong").textContent = t.title;
+    $("#nowSong").className = "song";
+  }
+  if (!ctx) {
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const srcNode = ctx.createMediaElementSource(audio);
+      analyser = ctx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.82;
+      srcNode.connect(analyser); analyser.connect(ctx.destination);
+      data = new Uint8Array(analyser.frequencyBinCount);
+    } catch (err) { ctx = null; }
+  }
+  if (ctx && ctx.state === "suspended") ctx.resume();
+  selectFam(famNow);
+}
+audio.addEventListener("play", () => selectFam(famNow));
+audio.addEventListener("pause", () => selectFam(famNow));
+audio.addEventListener("ended", () => {
+  const list = TRACKS[current.fam], i = list.findIndex(t => t.src === current.src);
+  if (i < list.length - 1) play(current.fam, i + 1); else selectFam(famNow);
+});
+
+// the stage: a slow, quiet ribbon of the music's spectrum, coloured by the family that's playing
+const cv = $("#viz"), g = cv.getContext("2d");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+function size() { const r = cv.getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; }
+size(); addEventListener("resize", size);
+let t0 = 0;
+function draw(ts) {
+  const W = cv.width, H = cv.height, dpr = devicePixelRatio;
+  g.clearRect(0, 0, W, H);
+  const col = tint(current ? current.fam : famNow) || "#73D1FF";
+  const n = 64, live = analyser && !audio.paused;
+  if (live) analyser.getByteFrequencyData(data);
+  const top = H * 0.08, base = H * 0.62;
+  for (let k = 0; k < 3; k++) {  // three layered ribbons
+    g.beginPath();
+    for (let x = 0; x <= n; x++) {
+      let v;
+      if (live) v = Math.min(1, 1.25 * data[Math.min(data.length - 1, Math.floor(Math.pow(x / n, 1.8) * data.length * 0.6) + k)] / 255);
+      else v = 0.12 + 0.05 * Math.sin(x * 0.35 + (still.matches ? 0 : ts / 1800) + k);
+      const px = (x / n) * W, py = base - v * (base - top) * (1 - k * 0.22);
+      x ? g.lineTo(px, py) : g.moveTo(px, py);
+    }
+    g.lineTo(W, base); g.lineTo(0, base); g.closePath();
+    const grad = g.createLinearGradient(0, top, 0, base);
+    grad.addColorStop(0, col + (k === 0 ? "66" : "33")); grad.addColorStop(1, col + "00");
+    g.fillStyle = grad; g.fill();
+  }
+  g.fillStyle = "rgba(255,255,255,0.5)";
+  for (let s = 0; s < 40; s++) {  // a few fixed stars
+    const sx = ((s * 9301 + 49297) % 233280) / 233280 * W, sy = ((s * 4931 + 1013) % 2333) / 2333 * H * 0.5;
+    g.fillRect(sx, sy, dpr, dpr);
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+selectFam("north");
+</script>
+</body>
+</html>
