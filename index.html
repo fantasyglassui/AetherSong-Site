@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AetherSong: original music for every zone of WoW: Forever</title>
-<meta name="description" content="AetherSong is a free WoW: Forever add-on that gives every zone, town, dungeon and raid its own orchestral music: 675 tracks, about 29 hours.">
+<meta name="description" content="AetherSong is a free WoW: Forever add-on that gives every zone, town, dungeon and raid its own orchestral music: 675 tracks, about 31 hours.">
 <meta property="og:title" content="Fantasy Glass: AetherSong">
-<meta property="og:description" content="Original orchestral music for every zone, town, dungeon and raid of WoW: Forever. 675 tracks, about 29 hours. Free.">
+<meta property="og:description" content="Original orchestral music for every zone, town, dungeon and raid of WoW: Forever. 675 tracks, about 31 hours. Free.">
 <meta property="og:image" content="https://aethersong.fantasyglassui.com/og.jpg">
 <meta property="og:url" content="https://aethersong.fantasyglassui.com/">
 <meta name="twitter:card" content="summary_large_image">
@@ -113,7 +113,16 @@ a:hover { color: #B8E8FF; }
 @media (max-width: 640px) {
   .atlas-body { grid-template-columns: 1fr; }
   .fams { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid rgba(115, 209, 255, 0.12); padding: 6px; }
-  .fams button { white-space: nowrap; padding: 8px 12px; }
+  .fams button { white-space: nowrap; padding: 10px 12px; }
+  /* fade the right edge so it's clear the place list scrolls sideways */
+  .fams { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); scroll-snap-type: x proximity; }
+  .fams li:last-child { padding-right: 48px; }
+}
+/* larger tap targets on touch screens */
+@media (pointer: coarse) {
+  .top nav a { display: inline-block; padding: 8px 0; }
+  .maker a { display: inline-block; padding: 8px 2px; }
+  .family .listen { padding: 10px 0; }
 }
 
 /* ---------------------------------------------------------------- sections */
@@ -208,7 +217,7 @@ footer p { margin: 0 0 8px; max-width: 46em; }
     <div class="hero">
       <div>
         <h1>Every zone of Azeroth, with music of its own.</h1>
-        <p class="lede">AetherSong is a free WoW: Forever add-on with an original orchestral soundtrack: 675 tracks, about 29 hours, for every zone, town, dungeon and raid, and the moments in between.</p>
+        <p class="lede">AetherSong is a free WoW: Forever add-on with an original orchestral soundtrack: 675 tracks, about 31 hours, for every zone, town, dungeon and raid, and the moments in between.</p>
         <div class="ctas">
           <a class="btn btn-main" href="https://www.curseforge.com/wow/addons/fantasy-glass-aethersong">Get AetherSong free</a>
           <a class="btn btn-line" href="#packs">Choose music packs</a>
