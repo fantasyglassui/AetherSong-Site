@@ -10,321 +10,437 @@
 <meta property="og:image" content="https://aethersong.fantasyglassui.com/og.jpg">
 <meta property="og:url" content="https://aethersong.fantasyglassui.com/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0E1A">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap">
 <style>
 :root {
-  --night: #0B1324;
-  --night-deep: #070C18;
-  --aether: #73D1FF;
-  --frost: #E8F1FB;
-  --mist: #9FB3CC;
-  --gold: #FFD161;
-  --glass: rgba(16, 28, 52, 0.62);
-  --edge: rgba(115, 209, 255, 0.28);
-  --display: "Cinzel", Georgia, serif;
-  --body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
-  /* one tint per family of zones */
-  --north: #A9CBEB;
-  --scarred: #E58B63;
-  --pastoral: #C9DD8A;
-  --sylvan: #B9A7F2;
-  --wilds: #E9C36A;
-  --shadow: #8FB8A8;
-  --moments: #FFD161;
+  --ink: #0A0E1A;
+  --ink-2: #0F1424;
+  --surface: #141A2D;
+  --line: rgba(220, 228, 255, 0.10);
+  --line-strong: rgba(220, 228, 255, 0.18);
+  --text: #ECEFF7;
+  --muted: #9AA2BC;
+  --faint: #6B7391;
+  --gold: #E8C36A;
+  --gold-soft: rgba(232, 195, 106, 0.14);
+  /* one colour per kind of place, used only to tell them apart */
+  --north: #8FB4FF;
+  --scarred: #E58A5C;
+  --pastoral: #A9D47F;
+  --sylvan: #B9A2FF;
+  --wilds: #E8B45A;
+  --shadow: #7FC8B8;
+  --moments: #E8C36A;
+  --radius-lg: 22px;
+  --radius-sm: 10px;
+  --wrap: 1180px;
+  --font: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
-  margin: 0;
-  background: radial-gradient(1100px 620px at 80% -6%, rgba(115, 209, 255, 0.11), transparent 60%), var(--night);
-  color: var(--frost);
-  font-family: var(--body);
-  font-size: 1.1875rem;
-  line-height: 1.55;
+  margin: 0; background: var(--ink); color: var(--text);
+  font-family: var(--font); font-optical-sizing: auto; font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
-a { color: var(--aether); }
-a:hover { color: #B8E8FF; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
-.wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
-@media (max-width: 600px) { .wrap { padding: 0 18px; } }
-
-.maker { background: rgba(7, 12, 24, 0.85); border-bottom: 1px solid rgba(115, 209, 255, 0.14); font-size: 0.92rem; color: var(--mist); }
-.maker .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding-top: 8px; padding-bottom: 8px; }
-.maker strong { color: var(--frost); }
-.maker a { text-decoration: none; font-weight: 500; }
-.maker a:hover { text-decoration: underline; }
-
-.top { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 0; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--frost); }
-.brand img { width: 44px; height: 44px; }
-.brand span { font-family: var(--display); font-weight: 600; font-size: 1.35rem; letter-spacing: 0.02em; }
-.top nav { display: flex; gap: 24px; flex-wrap: wrap; }
-.top nav a { color: var(--mist); text-decoration: none; font-weight: 500; }
-.top nav a:hover { color: var(--frost); }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border-radius: 10px;
-  font-family: var(--body); font-weight: 700; font-size: 1.05rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
-.btn-main { background: var(--aether); color: var(--night-deep); }
-.btn-main:hover { background: #A6E2FF; color: var(--night-deep); }
-.btn-line { background: transparent; color: var(--gold); border-color: rgba(255, 209, 97, 0.7); }
-.btn-line:hover { background: rgba(255, 209, 97, 0.12); color: var(--gold); }
-
-/* ---------------------------------------------------------------- hero */
-.hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; padding: 40px 0 96px; }
-.hero h1 { font-family: var(--display); font-weight: 600; font-size: clamp(2.5rem, 5vw, 4.1rem); line-height: 1.08; margin: 0 0 22px; }
-.hero .lede { font-size: 1.3rem; color: var(--mist); max-width: 30em; margin: 0 0 30px; }
-.ctas { display: flex; gap: 14px; flex-wrap: wrap; }
-.hero .small { font-size: 0.98rem; color: var(--mist); margin-top: 16px; }
-@media (max-width: 920px) { .hero { grid-template-columns: 1fr; gap: 40px; padding-bottom: 64px; } }
-
-/* The listening atlas: the one bold piece of the page */
-.atlas { position: relative; border: 1px solid var(--edge); border-radius: 22px; overflow: hidden;
-  background: linear-gradient(180deg, rgba(20, 36, 66, 0.78), rgba(9, 16, 32, 0.9)); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
-.atlas-stage { position: relative; height: 210px; border-bottom: 1px solid rgba(115, 209, 255, 0.16); }
-.atlas-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.atlas-now { position: absolute; left: 24px; right: 24px; bottom: 18px; }
-.atlas-now .place { font-family: var(--display); font-size: 1.9rem; font-weight: 600; line-height: 1.1; }
-.atlas-now .song { color: var(--mist); font-style: italic; }
-.atlas-now .hint { color: var(--mist); }
-.atlas-body { display: grid; grid-template-columns: 210px minmax(0, 1fr); min-height: 300px; }
-.fams { list-style: none; margin: 0; padding: 10px 0; border-right: 1px solid rgba(115, 209, 255, 0.12); }
-.fams button { width: 100%; text-align: left; background: none; border: 0; color: var(--mist); font: 500 1.02rem/1.25 var(--body);
-  padding: 10px 18px 10px 22px; cursor: pointer; display: flex; align-items: center; gap: 10px; }
-.fams button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--tint); flex: none; opacity: 0.55; }
-.fams button:hover { color: var(--frost); }
-.fams button[aria-selected="true"] { color: var(--frost); background: rgba(115, 209, 255, 0.07); }
-.fams button[aria-selected="true"]::before { opacity: 1; box-shadow: 0 0 10px var(--tint); }
-.fam-panel { padding: 18px 22px 20px; }
-.fam-panel p { margin: 0 0 14px; color: var(--mist); font-size: 1.02rem; }
-.tracks { list-style: none; margin: 0; padding: 0; }
-.tracks button { width: 100%; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 12px; text-align: left;
-  background: none; border: 0; border-top: 1px solid rgba(115, 209, 255, 0.1); color: var(--frost); padding: 11px 4px; cursor: pointer; font: inherit; }
-.tracks li:first-child button { border-top: 0; }
-.tracks button:hover .t-place { color: #fff; }
-.t-icon { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--tint); display: grid; place-items: center; color: var(--tint); }
-.t-icon svg { width: 13px; height: 13px; fill: currentColor; }
-.t-place { font-weight: 700; }
-.t-song { color: var(--mist); font-style: italic; font-size: 0.98rem; }
-.tracks button.playing .t-icon { background: var(--tint); color: var(--night-deep); }
-@media (max-width: 640px) {
-  .atlas-body { grid-template-columns: 1fr; }
-  .fams { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid rgba(115, 209, 255, 0.12); padding: 6px; }
-  .fams button { white-space: nowrap; padding: 10px 12px; }
-  /* fade the right edge so it's clear the place list scrolls sideways */
-  .fams { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); scroll-snap-type: x proximity; }
-  .fams li:last-child { padding-right: 48px; }
-}
-/* larger tap targets on touch screens */
-@media (pointer: coarse) {
-  .top nav a { display: inline-block; padding: 8px 0; }
-  .maker a { display: inline-block; padding: 8px 2px; }
-  .family .listen { padding: 10px 0; }
-}
-
-/* ---------------------------------------------------------------- sections */
-section { padding: 72px 0; }
-h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.15; margin: 0 0 14px; }
-.intro { color: var(--mist); max-width: 40em; margin: 0 0 40px; font-size: 1.2rem; }
-
-/* families: rows with a tinted rule, not cards */
-.family { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px; padding: 26px 0; border-top: 1px solid rgba(115, 209, 255, 0.14); }
-.family:last-child { border-bottom: 1px solid rgba(115, 209, 255, 0.14); }
-.family h3 { font-family: var(--display); font-size: 1.45rem; font-weight: 600; margin: 0 0 6px; display: flex; align-items: center; gap: 12px; }
-.family h3::before { content: ""; width: 26px; height: 3px; border-radius: 2px; background: var(--tint); }
-.family .where { color: var(--mist); font-size: 1rem; margin: 0; }
-.family .how { margin: 0; max-width: 36em; }
-.family .listen { margin-top: 10px; background: none; border: 0; padding: 0; color: var(--tint); font: 700 1rem var(--body); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 760px) { .family { grid-template-columns: 1fr; gap: 10px; } }
-
-.moments { columns: 2 320px; column-gap: 48px; margin: 0; padding: 0; list-style: none; }
-.moments li { break-inside: avoid; padding: 0 0 18px; }
-.moments b { color: var(--gold); font-weight: 700; }
-
-/* packs table */
-.packs { width: 100%; border-collapse: collapse; font-size: 1.02rem; }
-.packs th { text-align: left; font-weight: 500; color: var(--mist); padding: 0 14px 10px 0; border-bottom: 1px solid rgba(115, 209, 255, 0.3); }
-.packs td { padding: 14px 14px 14px 0; border-bottom: 1px solid rgba(115, 209, 255, 0.12); vertical-align: top; }
-.packs td:first-child { font-weight: 700; width: 25%; }
-.packs td.size { white-space: nowrap; color: var(--mist); }
-.packs td:last-child { white-space: nowrap; }
-@media (max-width: 600px) { .top nav { gap: 6px 18px; } }
-.packs tr.core td { background: rgba(255, 209, 97, 0.05); }
-.packs tr.core td:first-child { color: var(--gold); }
-.packs .covers { color: var(--mist); }
-@media (max-width: 760px) {
-  .packs thead { display: none; }
-  .packs tr { display: block; padding: 14px 0; border-bottom: 1px solid rgba(115, 209, 255, 0.12); }
-  .packs td { display: block; border: 0; padding: 2px 0; width: auto !important; }
-}
-
-/* features */
-.feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 56px; }
-.feats h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 600; margin: 0 0 6px; }
-.feats p { margin: 0; color: var(--mist); }
-.feats code, .steps code, details code { font-size: 0.92em; background: rgba(115, 209, 255, 0.1); padding: 1px 6px; border-radius: 5px; color: var(--frost); }
-@media (max-width: 760px) { .feats { grid-template-columns: 1fr; } }
-
-.window { margin: 0 0 44px; border: 1px solid var(--edge); border-radius: 16px; overflow: hidden; background: var(--night-deep); }
-.window img { display: block; width: 100%; height: auto; }
-
-.steps { counter-reset: s; list-style: none; margin: 0; padding: 0; max-width: 46em; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 16px; padding: 0 0 24px; }
-.steps li::before { content: counter(s); font-family: var(--display); font-size: 1.6rem; color: var(--gold); line-height: 1.2; }
-.steps b { display: block; }
-.steps span { color: var(--mist); }
-
-details { border-top: 1px solid rgba(115, 209, 255, 0.14); padding: 16px 0; max-width: 50em; }
-details:last-of-type { border-bottom: 1px solid rgba(115, 209, 255, 0.14); }
-summary { cursor: pointer; font-weight: 700; font-size: 1.12rem; }
-details p { color: var(--mist); margin: 10px 0 0; }
-
-.family-of { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.family-of a { display: block; text-decoration: none; color: var(--frost); padding: 20px 0 0; border-top: 2px solid rgba(115, 209, 255, 0.3); }
-.family-of a:hover { border-top-color: var(--aether); }
-.family-of b { font-family: var(--display); font-size: 1.2rem; display: block; margin-bottom: 4px; }
-.family-of span { color: var(--mist); font-size: 1rem; }
-@media (max-width: 760px) { .family-of { grid-template-columns: 1fr; } }
-
-footer { padding: 48px 0 60px; color: var(--mist); font-size: 0.98rem; border-top: 1px solid rgba(115, 209, 255, 0.14); }
-footer .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; }
-footer p { margin: 0 0 8px; max-width: 46em; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86em; background: rgba(255,255,255,0.06); padding: 0.12em 0.4em; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- header ---------- */
+.top {
+  position: sticky; top: 0; z-index: 40;
+  backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background: rgba(10, 14, 26, 0.72); border-bottom: 1px solid transparent; transition: border-color .3s;
+}
+.top.scrolled { border-bottom-color: var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 650; font-size: 19px; letter-spacing: -0.01em; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; }
+.top nav { display: flex; gap: 28px; font-size: 15px; }
+.top nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.top nav a:hover { color: var(--text); }
+.top .get { text-decoration: none; font-size: 15px; font-weight: 600; padding: 9px 18px; border-radius: 999px; background: var(--text); color: var(--ink); white-space: nowrap; }
+.top .get:hover { background: #fff; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; padding: 72px 0 0; }
+.hero .wrap { position: relative; z-index: 2; }
+.hero h1 {
+  margin: 0; max-width: 12ch;
+  font-size: clamp(46px, 7.2vw, 100px); line-height: 0.95; font-weight: 700; letter-spacing: -0.045em;
+  font-variation-settings: "opsz" 96;
+}
+.hero .lede { max-width: 34em; margin: 28px 0 0; font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); line-height: 1.55; }
+.hero .lede strong { color: var(--text); font-weight: 600; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none; cursor: pointer;
+  font: 600 16px/1 var(--font); padding: 16px 24px; border-radius: 999px; border: 1px solid transparent;
+  transition: transform .15s, background .2s, border-color .2s;
+}
+.btn:active { transform: scale(0.98); }
+.btn-main { background: var(--gold); color: #1A1306; }
+.btn-main:hover { background: #F1D083; }
+.btn-ghost { border-color: var(--line-strong); color: var(--text); background: transparent; }
+.btn-ghost:hover { border-color: rgba(220,228,255,0.35); background: rgba(255,255,255,0.03); }
+.btn svg { width: 16px; height: 16px; }
+.hero .fine { margin: 18px 0 0; font-size: 14px; color: var(--faint); }
+
+/* the sound ribbon: the one loud thing on the page */
+.ribbon { position: relative; height: clamp(150px, 24vh, 240px); margin-top: 8px; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+.ribbon canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stats { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); margin-top: 8px; }
+.stats div { padding: 26px 0 10px; }
+.stats b { display: block; font-size: clamp(28px, 3.2vw, 40px); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; }
+.stats span { color: var(--muted); font-size: 15px; }
+
+/* ---------- sections ---------- */
+section { padding: 120px 0 0; scroll-margin-top: 40px; }
+.sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 48px; }
+h2 { margin: 0; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.02; font-weight: 680; letter-spacing: -0.035em; font-variation-settings: "opsz" 72; }
+.sec-head p { margin: 0; color: var(--muted); font-size: 18px; max-width: 36em; }
+h3 { margin: 0; font-size: 20px; font-weight: 640; letter-spacing: -0.015em; line-height: 1.25; }
+
+/* ---------- listen ---------- */
+.listen { display: grid; grid-template-columns: 300px 1fr; gap: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--ink-2); }
+.regions { margin: 0; padding: 10px; list-style: none; border-right: 1px solid var(--line); }
+.regions button {
+  width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer;
+  background: transparent; border: 0; color: var(--muted); font: 500 16px/1.3 var(--font);
+  padding: 14px 14px; border-radius: 12px; transition: background .2s, color .2s;
+}
+.regions button:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+.regions button[aria-selected="true"] { color: var(--text); background: rgba(255,255,255,0.06); }
+.regions .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--tint); flex: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--tint) 18%, transparent); }
+.region-panel { position: relative; padding: 40px 44px 44px; min-height: 460px; }
+.region-panel::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(600px 260px at 100% 0%, color-mix(in srgb, var(--tint) 16%, transparent), transparent 70%);
+  transition: background .4s;
+}
+.region-panel > * { position: relative; }
+.region-panel h3 { font-size: 30px; letter-spacing: -0.025em; }
+.region-panel .how { margin: 14px 0 0; color: var(--text); opacity: 0.86; max-width: 40em; }
+.region-panel .where { margin: 12px 0 0; color: var(--faint); font-size: 15px; max-width: 46em; }
+.tracks { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.tracks li { border-bottom: 1px solid var(--line); }
+.track {
+  width: 100%; display: grid; grid-template-columns: 44px 1fr auto; gap: 18px; align-items: center;
+  background: none; border: 0; color: inherit; text-align: left; cursor: pointer; padding: 14px 4px; font: inherit;
+}
+.track .pp {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--line-strong); transition: background .2s, border-color .2s, color .2s;
+}
+.track .pp svg { width: 16px; height: 16px; }
+.track:hover .pp { border-color: var(--tint); color: var(--tint); }
+.track.on .pp { background: var(--tint); border-color: var(--tint); color: var(--ink); }
+.track .t1 { display: block; font-weight: 600; }
+.track .t2 { display: block; color: var(--muted); font-size: 15px; }
+.track .len { color: var(--faint); font-size: 14px; font-variant-numeric: tabular-nums; }
+.track .bars { display: none; gap: 3px; align-items: flex-end; height: 16px; }
+.track.on.playing .bars { display: flex; }
+.track.on.playing .len { display: none; }
+.bars i { width: 3px; background: var(--tint); border-radius: 2px; animation: eq 0.9s ease-in-out infinite; }
+.bars i:nth-child(2) { animation-delay: -0.3s; } .bars i:nth-child(3) { animation-delay: -0.6s; }
+@keyframes eq { 0%,100% { height: 4px; } 50% { height: 16px; } }
+@media (prefers-reduced-motion: reduce) { .bars i { animation: none; height: 10px; } }
+.listen-note { margin: 16px 4px 0; font-size: 14px; color: var(--faint); }
+
+/* ---------- moments ---------- */
+.moments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.moments li { padding: 26px 28px 28px 0; border-bottom: 1px solid var(--line); }
+.moments li:nth-child(3n+2), .moments li:nth-child(3n+3) { padding-left: 28px; border-left: 1px solid var(--line); }
+.moments b { display: block; font-weight: 620; margin-bottom: 4px; }
+.moments span { color: var(--muted); font-size: 16px; }
+
+/* ---------- downloads ---------- */
+.installs { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 16px; }
+.install {
+  position: relative; display: flex; flex-direction: column; padding: 30px 28px 28px;
+  border-radius: var(--radius-lg); background: var(--ink-2); border: 1px solid var(--line);
+}
+.install.core { background: linear-gradient(160deg, rgba(232,195,106,0.10), rgba(232,195,106,0.02) 55%), var(--ink-2); border-color: rgba(232,195,106,0.35); }
+.install .num { font-size: 15px; color: var(--muted); font-weight: 500; }
+.install.core .num { color: var(--gold); }
+.install h3 { margin-top: 6px; font-size: 24px; letter-spacing: -0.02em; }
+.install .what { margin: 14px 0 0; color: var(--muted); font-size: 15.5px; }
+.install ul { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.install li { font-size: 13.5px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.05); color: var(--text); }
+.install .foot { margin-top: auto; padding-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.install .size { color: var(--faint); font-size: 15px; font-variant-numeric: tabular-nums; }
+.install .btn { padding: 12px 20px; font-size: 15px; }
+.installs-note { margin: 22px 0 0; color: var(--faint); font-size: 15px; }
+
+/* ---------- in the game ---------- */
+.feats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 36px; }
+.feats div { padding-top: 22px; border-top: 1px solid var(--line-strong); }
+.feats p { margin: 10px 0 0; color: var(--muted); font-size: 15.5px; }
+
+/* ---------- install steps ---------- */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+.steps li { counter-increment: s; padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--gold-soft); color: var(--gold); font-weight: 650; margin-bottom: 22px; }
+.steps p { margin: 10px 0 0; color: var(--muted); font-size: 15.5px; }
+
+/* ---------- questions ---------- */
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+details { border-bottom: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; padding: 22px 36px 22px 0; font-weight: 600; font-size: 18px; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 12px; height: 12px; margin-top: -8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .25s; }
+details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+details p { margin: -6px 0 22px; color: var(--muted); max-width: 34em; }
+
+/* ---------- family + footer ---------- */
+.family { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.family a { text-decoration: none; padding: 26px 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); transition: border-color .2s, background .2s; }
+.family a:hover { border-color: var(--line-strong); background: rgba(255,255,255,0.02); }
+.family b { display: block; font-size: 19px; font-weight: 620; }
+.family span { color: var(--muted); font-size: 15px; }
+footer { margin-top: 120px; padding: 40px 0 140px; border-top: 1px solid var(--line); color: var(--faint); font-size: 14px; }
+footer .wrap { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
+footer p { margin: 0 0 10px; max-width: 60em; }
+footer a { color: var(--muted); }
+
+/* ---------- the docked player ---------- */
+.dock {
+  position: fixed; left: 50%; bottom: 20px; z-index: 50; width: min(720px, calc(100% - 24px));
+  transform: translate(-50%, 140%); transition: transform .45s cubic-bezier(.2,.8,.2,1);
+  display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center;
+  padding: 12px 14px 12px 12px; border-radius: 18px;
+  background: rgba(20, 26, 45, 0.82); border: 1px solid var(--line-strong);
+  backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+}
+.dock.show { transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .dock { transition: none; } }
+.dock .art { width: 48px; height: 48px; border-radius: 12px; background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--tint) 85%, white), var(--tint) 45%, color-mix(in srgb, var(--tint) 30%, var(--ink))); }
+.dock .meta { min-width: 0; }
+.dock .d1, .dock .d2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dock .d1 { font-weight: 620; font-size: 15.5px; }
+.dock .d2 { color: var(--muted); font-size: 14px; }
+.dock .prog { height: 3px; border-radius: 3px; background: rgba(255,255,255,0.1); margin-top: 8px; overflow: hidden; }
+.dock .prog i { display: block; height: 100%; width: 0; background: var(--tint); }
+.dock .ctl { display: flex; gap: 6px; align-items: center; }
+.dock button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: var(--text); cursor: pointer; display: grid; place-items: center; }
+.dock button:hover { background: rgba(255,255,255,0.07); }
+.dock button.main { width: 46px; height: 46px; background: var(--text); color: var(--ink); }
+.dock button.main:hover { background: #fff; }
+.dock svg { width: 18px; height: 18px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px) {
+  .top nav { display: none; }
+  .sec-head { grid-template-columns: 1fr; gap: 16px; }
+  .listen { grid-template-columns: 1fr; }
+  .regions { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
+  .regions li { flex: none; scroll-snap-align: start; }
+  .regions li:last-child { padding-right: 40px; }
+  .regions button { white-space: nowrap; }
+  .region-panel { padding: 30px 24px 30px; min-height: 0; }
+  .installs { grid-template-columns: 1fr; }
+  .feats { grid-template-columns: repeat(2, 1fr); }
+  .moments { grid-template-columns: 1fr 1fr; }
+  .moments li, .moments li:nth-child(3n+2), .moments li:nth-child(3n+3) { padding: 22px 22px 22px 0; border-left: 0; }
+  .moments li:nth-child(2n) { padding-left: 22px; border-left: 1px solid var(--line); }
+  .steps { grid-template-columns: 1fr; }
+  .faq { grid-template-columns: 1fr; }
+  .family { grid-template-columns: 1fr; }
+  footer .wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 20px; }
+  .hero { padding-top: 64px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  section { padding-top: 88px; }
+  .feats, .moments { grid-template-columns: 1fr; }
+  .moments li:nth-child(2n) { padding-left: 0; border-left: 0; }
+  .top .get { padding: 8px 14px; font-size: 14px; }
+  .dock { grid-template-columns: auto 1fr auto; gap: 12px; }
+  .dock .art { width: 40px; height: 40px; }
+  .dock .prev, .dock .next { display: none; }
+}
 </style>
 </head>
 <body>
-<div class="maker"><div class="wrap">
-  <span>Part of the <strong>Fantasy Glass</strong> family by DustyMouse</span>
-  <span><a href="https://fantasyglassui.com/">Fantasy Glass UI</a> &nbsp; <a href="https://aetherguide.fantasyglassui.com/">AetherGuide</a> &nbsp; <a href="https://www.curseforge.com/wow/addons/fantasy-glass-aethersong">CurseForge</a></span>
-</div></div>
-
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="#top" aria-label="AetherSong home"><img src="logo.png" alt="" width="44" height="44"><span>AetherSong</span></a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="AetherSong home"><img src="logo.png" alt="" width="34" height="34"><span>AetherSong</span></a>
     <nav aria-label="Sections">
-      <a href="#sound">The music</a>
-      <a href="#packs">Packs</a>
-      <a href="#features">In the game</a>
+      <a href="#listen">Listen</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#game">In the game</a>
       <a href="#install">Install</a>
       <a href="#questions">Questions</a>
     </nav>
-  </header>
+    <a class="get" href="https://www.curseforge.com/wow/addons/fantasy-glass-aethersong">Get it free</a>
+  </div>
+</header>
 
-  <main id="top">
-    <div class="hero">
-      <div>
-        <h1>Every zone of Azeroth, with music of its own.</h1>
-        <p class="lede">AetherSong is a free WoW: Forever add-on with an original orchestral soundtrack: 1,124 tracks, about 43 hours, for every zone, town, dungeon and raid, and the moments in between.</p>
-        <div class="ctas">
-          <a class="btn btn-main" href="https://www.curseforge.com/wow/addons/fantasy-glass-aethersong">Get AetherSong free</a>
-          <a class="btn btn-line" href="#packs">See the three downloads</a>
-        </div>
-        <p class="small">For WoW: Forever 1.60. Three downloads: the core and main zones, then the rest if you want it.</p>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Every zone of Azeroth, with music of its own.</h1>
+      <p class="lede">A free WoW: Forever add-on with an original orchestral soundtrack for every zone, town, dungeon and raid, and the moments in between. <strong>1,124 tracks, about 43 hours.</strong></p>
+      <div class="ctas">
+        <button class="btn btn-main" id="heroPlay" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Listen to Duskwood</button>
+        <a class="btn btn-ghost" href="#downloads">Get the add-on</a>
       </div>
-
-      <div class="atlas" id="atlas" aria-label="Listen to AetherSong">
-        <div class="atlas-stage">
-          <canvas id="viz" aria-hidden="true"></canvas>
-          <div class="atlas-now" aria-live="polite">
-            <div class="place" id="nowPlace">Pick a place to listen</div>
-            <div class="hint" id="nowSong">30-second excerpts, straight from the add-on</div>
-          </div>
-        </div>
-        <div class="atlas-body">
-          <div class="fams" role="tablist" aria-label="Kinds of place" id="fams"></div>
-          <div class="fam-panel" role="tabpanel" id="famPanel"></div>
-        </div>
+      <p class="fine">For WoW: Forever 1.60. Free, with no ads and nothing to buy.</p>
+    </div>
+    <div class="ribbon" aria-hidden="true"><canvas id="ribbon"></canvas></div>
+    <div class="wrap">
+      <div class="stats">
+        <div><b>1,124</b><span>original tracks</span></div>
+        <div><b>43 hours</b><span>of music</span></div>
+        <div><b>Every place</b><span>zones, towns, dungeons, raids</span></div>
+        <div><b>7 languages</b><span>for the add-on itself</span></div>
       </div>
     </div>
+  </div>
 
-    <section id="sound">
-      <h2>Each kind of place has its own sound</h2>
-      <p class="intro">The music follows each place's lore, after the way Jeremy Soule scored Skyrim, Oblivion and Morrowind: long, slow melodies, open harmony, and only a few instruments at a time. There are no wind, water or bird sounds, so the game's own ambience plays underneath.</p>
-      <div id="families"></div>
-    </section>
+  <section id="listen">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Each kind of place has its own sound.</h2>
+        <p>The music follows each place's lore, after the way Jeremy Soule scored Skyrim, Oblivion and Morrowind: long, slow melodies, open harmony, and only a few instruments at a time. There are no wind, water or bird sounds, so the game's own ambience plays underneath.</p>
+      </div>
+      <div class="listen">
+        <ul class="regions" role="tablist" aria-label="Kinds of place" id="regions"></ul>
+        <div class="region-panel" role="tabpanel" id="panel" aria-live="polite"></div>
+      </div>
+      <p class="listen-note">Every sample is a 30-second excerpt, straight from the add-on.</p>
+    </div>
+  </section>
 
-    <section id="moments">
-      <h2>And the moments in between</h2>
-      <p class="intro">The core add-on follows what you're doing, not only where you are.</p>
+  <section id="moments">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>And the moments in between.</h2>
+        <p>The core follows what you're doing, not only where you are.</p>
+      </div>
       <ul class="moments">
-        <li><b>Combat</b> in five styles: noble, dark, tribal, dwarven and arcane, matched to where you are.</li>
-        <li><b>Boss fights</b> for every dungeon and raid, and a victory cue when the boss falls.</li>
-        <li><b>Iconic bosses</b> with their own themes: Ragnaros, Onyxia, Nefarian, Hakkar, Ossirian, C'Thun and Kel'Thuzad.</li>
-        <li><b>World PvP</b> when you fight an enemy-faction player you have targeted, outside instances and sanctuaries.</li>
-        <li><b>Stealth</b>: a hushed piece while you're stealthed.</li>
-        <li><b>Fishing and cooking</b>: a fireside tune by the water or at your Cooking window.</li>
-        <li><b>The Darkmoon Faire</b>: a carnival waltz on the faire grounds.</li>
-        <li><b>Capital fanfares</b> the first time you reach each capital in a session.</li>
-        <li><b>Flight</b> over the Eastern Kingdoms and Kalimdor, and <b>spirit music</b> while you're a ghost.</li>
-        <li><b>Inns</b>, <b>nocturnes</b> at night and <b>holiday music</b> for Winter Veil, Hallow's End and the Lunar Festival.</li>
+        <li><b>Combat</b><span>Five styles: noble, dark, tribal, dwarven and arcane, matched to where you are.</span></li>
+        <li><b>Boss fights</b><span>Music for every dungeon and raid boss, and a victory cue when it falls.</span></li>
+        <li><b>Iconic bosses</b><span>Ragnaros, Onyxia, Nefarian, Hakkar, Ossirian, C'Thun and Kel'Thuzad each have a theme.</span></li>
+        <li><b>World PvP</b><span>When you fight an enemy-faction player you have targeted, outside instances and sanctuaries.</span></li>
+        <li><b>Stealth</b><span>A hushed piece while you're stealthed.</span></li>
+        <li><b>Fishing and cooking</b><span>A fireside tune by the water or at your Cooking window.</span></li>
+        <li><b>The Darkmoon Faire</b><span>A carnival waltz on the faire grounds.</span></li>
+        <li><b>Capital fanfares</b><span>The first time you reach each capital in a session.</span></li>
+        <li><b>Flight and spirit</b><span>Music over both continents, and while you're a ghost.</span></li>
+        <li><b>Inns and nights</b><span>Inn tunes, and nocturnes once the sun goes down.</span></li>
+        <li><b>Holidays</b><span>Winter Veil, Hallow's End and the Lunar Festival.</span></li>
+        <li><b>Quiet mode</b><span>Pads and drones only, with no melody and no drums, for long sessions.</span></li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section id="packs">
-      <h2>Install only what you want</h2>
-      <p class="intro">AetherSong comes as three downloads on CurseForge. Install 1 holds the core and is required; Installs 2 and 3 are optional. Anywhere without its music simply keeps Blizzard's.</p>
-      <table class="packs">
-        <thead><tr><th>Package</th><th>What it covers</th><th>Size</th><th><span class="vh">Download</span></th></tr></thead>
-        <tbody id="packRows"></tbody>
-      </table>
-    </section>
+  <section id="downloads">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Three downloads. Start with one.</h2>
+        <p>Install 1 holds the core and is required. Installs 2 and 3 are optional, and anywhere without its music simply keeps Blizzard's.</p>
+      </div>
+      <div class="installs" id="installs"></div>
+      <p class="installs-note">All three are free on CurseForge. Update them together: AetherSong warns you if their versions don't match.</p>
+    </div>
+  </section>
 
-    <section id="features">
-      <h2>Inside the game</h2>
-      <p class="intro">Type <code>/fgsong</code> to open the AetherSong window. A small player bar near the bottom of the screen shows what's playing.</p>
+  <section id="game">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Inside the game.</h2>
+        <p>Type <code>/fgsong</code> to open the AetherSong window. A small player bar near the bottom of the screen shows what's playing.</p>
+      </div>
       <div class="feats">
         <div><h3>Every song in one list</h3><p>Search all 1,124 tracks, play any of them now, queue one next, or add it to a playlist.</p></div>
         <div><h3>Skip, favourite, never again</h3><p>Favourites play twice as often. Anything set to never play stays silent, and you can undo it any time.</p></div>
-        <div><h3>Your own playlists</h3><p>Play a playlist in one zone instead of its music, or pin it so it follows you everywhere. Share it with friends as a text string.</p></div>
-        <div><h3>Quiet mode</h3><p>Pads and drones only, with no melody and no drums, for long sessions.</p></div>
+        <div><h3>Your own playlists</h3><p>Play a playlist in one zone instead of its music, or pin it so it follows you everywhere. Share it as a text string.</p></div>
         <div><h3>Blend with Blizzard's music</h3><p>Choose anything from all AetherSong to just a touch of it.</p></div>
         <div><h3>Listen with your group</h3><p>Hear what your party or raid leader is hearing. It pauses inside dungeons and raids, where add-ons can't message other players.</p></div>
         <div><h3>Its own volume</h3><p>Set AetherSong as a share of your Music volume. Your own setting comes back on logout, and even after a crash.</p></div>
-        <div><h3>Fits the rest of your UI</h3><p>Key bindings, a minimap button and a feed for Titan Panel and other display add-ons. With Fantasy Glass UI it follows your accent colour.</p></div>
+        <div><h3>In your language</h3><p>German, French, Spanish, Russian, Korean and Chinese, and places are matched by map number as well as name.</p></div>
+        <div><h3>Fits the rest of your UI</h3><p>Key bindings, a minimap button and a Titan Panel feed. With Fantasy Glass UI it follows your accent colour.</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="install">
-      <h2>Install</h2>
+  <section id="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Install in a minute.</h2>
+        <p>Use the CurseForge app, or download the files and add them by hand.</p>
+      </div>
       <ol class="steps">
-        <li><div><b>Get Install 1 from CurseForge.</b><span>Use the CurseForge app, or download it and put every folder inside it in the <code>Interface/AddOns</code> folder of your WoW: Forever installation.</span></div></li>
-        <li><div><b>Add Install 2 and 3 if you want them.</b><span>Their folders go in the same <code>AddOns</code> folder, next to the core.</span></div></li>
-        <li><div><b>Restart the game completely.</b><span>WoW only finds new music files at launch, so a <code>/reload</code> isn't enough after installing or updating.</span></div></li>
+        <li><h3>Get Install 1</h3><p>Put every folder inside it in the <code>Interface/AddOns</code> folder of your WoW: Forever installation.</p></li>
+        <li><h3>Add Install 2 and 3</h3><p>If you want them. Their folders go in the same <code>AddOns</code> folder, next to the core.</p></li>
+        <li><h3>Restart the game</h3><p>WoW only finds new music files at launch, so a <code>/reload</code> isn't enough after installing or updating.</p></li>
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section id="questions">
-      <h2>Questions</h2>
-      <details><summary>Is it free?</summary><p>Yes. All three downloads are free on CurseForge.</p></details>
-      <details><summary>Does it replace the game's sounds?</summary><p>Only the music. AetherSong has no wind, water or bird sounds, so the game's own ambience keeps playing underneath.</p></details>
-      <details><summary>Will it slow my game down?</summary><p>No. The music is ordinary Ogg files that WoW plays itself, and the add-on only acts when you change place or something happens.</p></details>
-      <details><summary>A place stays silent. What do I do?</summary><p>Type <code>/fgsong where</code> to see which pack covers it. If you have that pack, post the output of <code>/fgsong report</code> in a comment on CurseForge.</p></details>
-      <details><summary>Does it work in other languages?</summary><p>Yes. Places are matched by map number as well as by name, and the add-on is translated into German, French, Spanish, Russian, Korean and Chinese.</p></details>
-      <details><summary>Who made the music?</summary><p>It was composed for AetherSong and played with recorded orchestral instruments from Sonatina Symphonic Orchestra and VSCO-2 Community Edition.</p></details>
-    </section>
+  <section id="questions">
+    <div class="wrap">
+      <div class="sec-head"><h2>Questions.</h2><p></p></div>
+      <div class="faq">
+        <div>
+          <details><summary>Is it free?</summary><p>Yes. All three downloads are free on CurseForge.</p></details>
+          <details><summary>Does it replace the game's sounds?</summary><p>Only the music. AetherSong has no wind, water or bird sounds, so the game's own ambience keeps playing underneath.</p></details>
+          <details><summary>Will it slow my game down?</summary><p>No. The music is ordinary Ogg files that WoW plays itself, and the add-on only acts when you change place or something happens.</p></details>
+        </div>
+        <div>
+          <details><summary>A place stays silent. What do I do?</summary><p>Type <code>/fgsong where</code> to see which pack covers it. If you have that pack, post the output of <code>/fgsong report</code> in a comment on CurseForge.</p></details>
+          <details><summary>Does it work in other languages?</summary><p>Yes. Places are matched by map number as well as by name, and the add-on is translated into German, French, Spanish, Russian, Korean and Chinese.</p></details>
+          <details><summary>Who made the music?</summary><p>It was composed for AetherSong and played with recorded orchestral instruments from Sonatina Symphonic Orchestra and VSCO-2 Community Edition.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section aria-labelledby="more">
-      <h2 id="more">More from the Fantasy Glass family</h2>
-      <div class="family-of">
+  <section aria-labelledby="more">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="more">More from Fantasy Glass.</h2><p>Made by DustyMouse.</p></div>
+      <div class="family">
         <a href="https://fantasyglassui.com/"><b>Fantasy Glass UI</b><span>The whole interface in glass, fantasy and celestial themes.</span></a>
         <a href="https://aetherguide.fantasyglassui.com/"><b>AetherGuide</b><span>Every quest, in the right order.</span></a>
-        <a href="https://fantasyglassui.com/"><b>Warcrest</b><span>Also from DustyMouse.</span></a>
+        <a href="https://www.curseforge.com/wow/addons/fantasy-glass-aethersong"><b>AetherSong on CurseForge</b><span>Downloads, comments and bug reports.</span></a>
       </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="cols">
-      <div>
-        <p>Fantasy Glass: AetherSong is made by DustyMouse. It is not made by or affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
-        <p>Instrument recordings: Sonatina Symphonic Orchestra by Mattias Westlund and contributors (CC Sampling Plus 1.0) and VSCO-2 Community Edition by Versilian Studios (CC0). Lore research: Warcraft Wiki.</p>
-      </div>
-      <p><a href="https://www.curseforge.com/wow/addons/fantasy-glass-aethersong">AetherSong on CurseForge</a></p>
     </div>
-  </footer>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>Fantasy Glass: AetherSong is made by DustyMouse. It is not made by or affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
+      <p>Instrument recordings: Sonatina Symphonic Orchestra by Mattias Westlund and contributors (CC Sampling Plus 1.0) and VSCO-2 Community Edition by Versilian Studios (CC0). Lore research: Warcraft Wiki.</p>
+    </div>
+    <p><a href="https://www.curseforge.com/wow/addons/fantasy-glass-aethersong">AetherSong on CurseForge</a></p>
+  </div>
+</footer>
+
+<div class="dock" id="dock" role="region" aria-label="Now playing">
+  <div class="art" aria-hidden="true"></div>
+  <div class="meta"><div class="d1" id="d1"></div><div class="d2" id="d2"></div><div class="prog"><i id="prog"></i></div></div>
+  <div class="ctl">
+    <button class="prev" id="prev" type="button" aria-label="Previous sample"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button class="main" id="toggle" type="button" aria-label="Pause"></button>
+    <button class="next" id="next" type="button" aria-label="Next sample"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+  </div>
 </div>
 
 <script>
@@ -345,130 +461,170 @@ const FAMILIES = [
   { id: "moments", name: "Moments", where: "Combat, boss fights, victory, inns, flight, stealth and more",
     how: "Music that follows what you're doing. Try Ragnaros, a dwarven fight, a nocturne for night under the World Tree, or a quiet tune at the inn." }
 ];
-const PACKS = [
-  { id: 1883827, name: "Install 1: Core and the main zones (required)", covers: "The AetherSong window, player bar and settings, with combat, boss, victory, inn, flight, stealth, world PvP, fishing, Darkmoon Faire, spirit and fanfare music. Plus Stormwind & the South, Khaz Modan & Riverglades, Lordaeron, Northern Kalimdor & Hyjal, and Southern Kalimdor & Shen'dralas", mb: 510, core: true },
-  { id: 1883833, name: "Install 2: Dungeons, raids, towns and the Horde lands", covers: "Every dungeon and raid, the iconic boss themes, the towns of both continents, and Durotar, Mulgore & the Barrens. With Underways (more dungeon music), Ascendant (more raid and boss music) and Hearthroads (more town music)", mb: 498 },
-  { id: 1883835, name: "Install 3: Night, quiet, holidays and battlegrounds", covers: "Nocturnes and Moonlit (night music), Quiet mode and Stillwaters (quiet textures), holiday music for Winter Veil, Hallow's End and the Lunar Festival, and Zephras Isle & the battlegrounds", mb: 470 }
+const INSTALLS = [
+  { id: 1883827, num: "Install 1, required", name: "Core and the main zones", size: "510 MB", core: true,
+    what: "The AetherSong window, player bar and settings, with combat, boss, victory, inn, flight, stealth, world PvP, fishing, Darkmoon Faire, spirit and fanfare music.",
+    has: ["Stormwind & the South", "Khaz Modan & Riverglades", "Lordaeron", "Northern Kalimdor & Hyjal", "Southern Kalimdor & Shen'dralas"] },
+  { id: 1883833, num: "Install 2", name: "Dungeons, raids and towns", size: "498 MB",
+    what: "Every dungeon and raid, the iconic boss themes, the towns of both continents, and the Horde lands.",
+    has: ["Dungeons", "Raids", "Towns", "Durotar, Mulgore & the Barrens", "Underways", "Ascendant", "Hearthroads"] },
+  { id: 1883835, num: "Install 3", name: "Night, quiet and holidays", size: "470 MB",
+    what: "Night music, quiet textures for long sessions, holiday music, and the battlegrounds.",
+    has: ["Nocturnes", "Moonlit", "Quiet mode", "Stillwaters", "Holidays", "Zephras Isle & Battlegrounds"] }
 ];
 
-const $ = (s, el = document) => el.querySelector(s);
-const PLAY = '<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg>';
-const PAUSE = '<svg viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>';
-const tint = id => getComputedStyle(document.documentElement).getPropertyValue("--" + id).trim();
+const $ = s => document.querySelector(s);
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-// packs table
-$("#packRows").innerHTML = PACKS.map(p => `<tr class="${p.core ? "core" : ""}"><td>${p.name}</td><td class="covers">${p.covers}</td><td class="size">${p.mb} MB</td>
-  <td><a href="https://www.curseforge.com/projects/${p.id}">Get it<span class="vh"> on CurseForge: ${p.name}</span></a></td></tr>`).join("");
+// header border once scrolled
+const hdr = $("#top");
+addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 8), { passive: true });
 
-// family rows
-$("#families").innerHTML = FAMILIES.filter(f => f.id !== "moments").map(f => `<div class="family" style="--tint: var(--${f.id})">
-  <div><h3>${f.name}</h3><p class="where">${f.where}</p></div>
-  <div><p class="how">${f.how}</p><button class="listen" data-fam="${f.id}">Listen to ${f.name.toLowerCase()}</button></div></div>`).join("");
+// downloads
+$("#installs").innerHTML = INSTALLS.map(i => `<article class="install${i.core ? " core" : ""}">
+  <div class="num">${i.num}</div><h3>${esc(i.name)}</h3><p class="what">${esc(i.what)}</p>
+  <ul>${i.has.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
+  <div class="foot"><span class="size">${i.size}</span>
+  <a class="btn ${i.core ? "btn-main" : "btn-ghost"}" href="https://www.curseforge.com/projects/${i.id}">Download<span class="vh"> ${esc(i.name)} from CurseForge</span></a></div></article>`).join("");
 
-// atlas
+// ---------- audio ----------
 const audio = new Audio();
 audio.preload = "none";
-let current = null, ctx = null, analyser = null, data = null, famNow = "north";
+audio.crossOrigin = "anonymous";
+let famNow = "north", cur = null; // cur = {fam, i}
+let actx = null, analyser = null, freq = null;
 
-function selectFam(id, focus) {
-  famNow = id;
-  const fam = FAMILIES.find(f => f.id === id);
-  document.querySelectorAll(".fams button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.fam === id)));
-  const panel = $("#famPanel");
-  panel.style.setProperty("--tint", `var(--${id})`);
-  panel.innerHTML = `<p>${fam.how}</p><ul class="tracks">${TRACKS[id].map((t, i) =>
-    `<li><button data-fam="${id}" data-i="${i}" class="${current && current.src === t.src ? "playing" : ""}" aria-label="Play ${t.place}, ${t.title}">
-      <span class="t-icon">${current && current.src === t.src && !audio.paused ? PAUSE : PLAY}</span>
-      <span><span class="t-place">${t.place}</span><br><span class="t-song">${t.title}</span></span></button></li>`).join("")}</ul>`;
-  if (focus) $("#famPanel button")?.focus();
+function ensureAnalyser() {
+  if (actx) return;
+  try {
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = actx.createMediaElementSource(audio);
+    analyser = actx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = 0.82;
+    src.connect(analyser); analyser.connect(actx.destination);
+    freq = new Uint8Array(analyser.frequencyBinCount);
+  } catch (e) { actx = null; analyser = null; }
 }
-$("#fams").innerHTML = FAMILIES.map(f => `<button role="tab" data-fam="${f.id}" style="--tint: var(--${f.id})" aria-controls="famPanel">${f.name}</button>`).join("");
-$("#fams").addEventListener("click", e => { const b = e.target.closest("button"); if (b) selectFam(b.dataset.fam); });
-$("#fams").addEventListener("keydown", e => {
-  if (!["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
-  e.preventDefault();
-  const ids = FAMILIES.map(f => f.id), d = (e.key === "ArrowDown" || e.key === "ArrowRight") ? 1 : -1;
-  const next = ids[(ids.indexOf(famNow) + d + ids.length) % ids.length];
-  selectFam(next); $(`.fams button[data-fam="${next}"]`).focus();
-});
-$("#famPanel").addEventListener("click", e => {
-  const b = e.target.closest("button[data-i]"); if (!b) return;
-  play(b.dataset.fam, +b.dataset.i);
-});
-$("#families").addEventListener("click", e => {
-  const b = e.target.closest(".listen"); if (!b) return;
-  selectFam(b.dataset.fam);
-  $("#atlas").scrollIntoView({ block: "center" });
-  play(b.dataset.fam, 0);
-});
+const tintOf = id => getComputedStyle(document.documentElement).getPropertyValue("--" + id).trim();
 
 function play(fam, i) {
   const t = TRACKS[fam][i];
-  if (current && current.src === t.src) {
-    if (audio.paused) audio.play(); else audio.pause();
-  } else {
-    current = { ...t, fam };
-    audio.src = t.src;
-    audio.play().catch(() => {});
-    $("#nowPlace").textContent = t.place;
-    $("#nowSong").textContent = t.title;
-    $("#nowSong").className = "song";
-  }
-  if (!ctx) {
-    try {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const srcNode = ctx.createMediaElementSource(audio);
-      analyser = ctx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.82;
-      srcNode.connect(analyser); analyser.connect(ctx.destination);
-      data = new Uint8Array(analyser.frequencyBinCount);
-    } catch (err) { ctx = null; }
-  }
-  if (ctx && ctx.state === "suspended") ctx.resume();
-  selectFam(famNow);
+  if (cur && cur.fam === fam && cur.i === i) { audio.paused ? audio.play() : audio.pause(); return; }
+  cur = { fam, i };
+  ensureAnalyser(); if (actx && actx.state === "suspended") actx.resume();
+  audio.src = t.src; audio.play().catch(() => {});
+  document.documentElement.style.setProperty("--tint", `var(--${fam})`);
+  $("#d1").textContent = t.place; $("#d2").textContent = t.title;
+  $("#dock").classList.add("show");
+  renderPanel();
 }
-audio.addEventListener("play", () => selectFam(famNow));
-audio.addEventListener("pause", () => selectFam(famNow));
-audio.addEventListener("ended", () => {
-  const list = TRACKS[current.fam], i = list.findIndex(t => t.src === current.src);
-  if (i < list.length - 1) play(current.fam, i + 1); else selectFam(famNow);
-});
+function step(d) {
+  if (!cur) return;
+  const order = FAMILIES.flatMap(f => TRACKS[f.id].map((_, i) => [f.id, i]));
+  let k = order.findIndex(([f, i]) => f === cur.fam && i === cur.i);
+  k = (k + d + order.length) % order.length;
+  const [f, i] = order[k];
+  if (f !== famNow) select(f, false);
+  play(f, i);
+}
+audio.addEventListener("play", syncState); audio.addEventListener("pause", syncState);
+audio.addEventListener("ended", () => step(1));
+audio.addEventListener("timeupdate", () => { $("#prog").style.width = (audio.duration ? 100 * audio.currentTime / audio.duration : 0) + "%"; });
+function syncState() {
+  const playing = !audio.paused;
+  $("#toggle").innerHTML = playing ? PAUSE : PLAY;
+  $("#toggle").setAttribute("aria-label", playing ? "Pause" : "Play");
+  document.querySelectorAll(".track").forEach(b => {
+    const on = cur && b.dataset.fam === cur.fam && +b.dataset.i === cur.i;
+    b.classList.toggle("on", !!on); b.classList.toggle("playing", !!on && playing);
+    b.querySelector(".pp").innerHTML = on && playing ? PAUSE : PLAY;
+    b.setAttribute("aria-label", `${on && playing ? "Pause" : "Play"} ${b.dataset.label}`);
+  });
+}
+$("#toggle").onclick = () => { if (cur) audio.paused ? audio.play() : audio.pause(); };
+$("#prev").onclick = () => step(-1);
+$("#next").onclick = () => step(1);
+$("#heroPlay").onclick = () => { select("shadow", false); play("shadow", 0); document.getElementById("listen").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
 
-// the stage: a slow, quiet ribbon of the music's spectrum, coloured by the family that's playing
-const cv = $("#viz"), g = cv.getContext("2d");
-const still = matchMedia("(prefers-reduced-motion: reduce)");
-function size() { const r = cv.getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; }
-size(); addEventListener("resize", size);
-let t0 = 0;
-function draw(ts) {
-  const W = cv.width, H = cv.height, dpr = devicePixelRatio;
-  g.clearRect(0, 0, W, H);
-  const col = tint(current ? current.fam : famNow) || "#73D1FF";
-  const n = 64, live = analyser && !audio.paused;
-  if (live) analyser.getByteFrequencyData(data);
-  const top = H * 0.08, base = H * 0.62;
-  for (let k = 0; k < 3; k++) {  // three layered ribbons
-    g.beginPath();
-    for (let x = 0; x <= n; x++) {
-      let v;
-      if (live) v = Math.min(1, 1.25 * data[Math.min(data.length - 1, Math.floor(Math.pow(x / n, 1.8) * data.length * 0.6) + k)] / 255);
-      else v = 0.12 + 0.05 * Math.sin(x * 0.35 + (still.matches ? 0 : ts / 1800) + k);
-      const px = (x / n) * W, py = base - v * (base - top) * (1 - k * 0.22);
-      x ? g.lineTo(px, py) : g.moveTo(px, py);
-    }
-    g.lineTo(W, base); g.lineTo(0, base); g.closePath();
-    const grad = g.createLinearGradient(0, top, 0, base);
-    grad.addColorStop(0, col + (k === 0 ? "66" : "33")); grad.addColorStop(1, col + "00");
-    g.fillStyle = grad; g.fill();
-  }
-  g.fillStyle = "rgba(255,255,255,0.5)";
-  for (let s = 0; s < 40; s++) {  // a few fixed stars
-    const sx = ((s * 9301 + 49297) % 233280) / 233280 * W, sy = ((s * 4931 + 1013) % 2333) / 2333 * H * 0.5;
-    g.fillRect(sx, sy, dpr, dpr);
-  }
-  requestAnimationFrame(draw);
+// ---------- regions ----------
+$("#regions").innerHTML = FAMILIES.map(f => `<li><button role="tab" id="tab-${f.id}" aria-controls="panel" data-fam="${f.id}" style="--tint: var(--${f.id})"><span class="dot"></span>${esc(f.name)}</button></li>`).join("");
+function select(id, focus) {
+  famNow = id;
+  document.querySelectorAll(".regions button").forEach(b => {
+    const on = b.dataset.fam === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+    if (on && focus) b.focus();
+  });
+  renderPanel();
 }
-requestAnimationFrame(draw);
-selectFam("north");
+function renderPanel() {
+  const f = FAMILIES.find(x => x.id === famNow), p = $("#panel");
+  p.style.setProperty("--tint", `var(--${f.id})`);
+  p.setAttribute("aria-labelledby", "tab-" + f.id);
+  p.innerHTML = `<h3>${esc(f.name)}</h3><p class="how">${esc(f.how)}</p><p class="where">${esc(f.where)}</p>
+    <ul class="tracks">${TRACKS[f.id].map((t, i) => `<li><button class="track" type="button" data-fam="${f.id}" data-i="${i}" data-label="${esc(t.place + ", " + t.title)}">
+      <span class="pp"></span><span><span class="t1">${esc(t.place)}</span><span class="t2">${esc(t.title)}</span></span>
+      <span><span class="len">0:30</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></span></button></li>`).join("")}</ul>`;
+  p.querySelectorAll(".track").forEach(b => b.onclick = () => play(b.dataset.fam, +b.dataset.i));
+  syncState();
+}
+$("#regions").addEventListener("click", e => { const b = e.target.closest("button"); if (b) select(b.dataset.fam, false); });
+$("#regions").addEventListener("keydown", e => {
+  const ids = FAMILIES.map(f => f.id); let k = ids.indexOf(famNow);
+  const vertical = matchMedia("(min-width: 981px)").matches;
+  const next = vertical ? "ArrowDown" : "ArrowRight", prev = vertical ? "ArrowUp" : "ArrowLeft";
+  if (e.key === next) k = (k + 1) % ids.length; else if (e.key === prev) k = (k - 1 + ids.length) % ids.length;
+  else if (e.key === "Home") k = 0; else if (e.key === "End") k = ids.length - 1; else return;
+  e.preventDefault(); select(ids[k], true);
+});
+select("north", false);
+
+// ---------- the sound ribbon ----------
+const cv = $("#ribbon"), g = cv.getContext("2d");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const LINES = 11;
+let W = 0, H = 0, level = new Float32Array(64);
+function size() {
+  const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0);
+}
+addEventListener("resize", size); size();
+function hexToRgb(h) { h = h.replace("#", ""); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); }
+let visible = true;
+new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv);
+function frame(t) {
+  requestAnimationFrame(frame);
+  if (!visible || !W) return;
+  const live = analyser && !audio.paused;
+  if (live) {
+    analyser.getByteFrequencyData(freq);
+    for (let k = 0; k < 64; k++) level[k] += ((freq[Math.floor(k * 1.6) + 2] / 255) - level[k]) * 0.25;
+  } else for (let k = 0; k < 64; k++) level[k] *= 0.96;
+  const time = still.matches ? 0 : t / 1000;
+  const tint = cur ? hexToRgb(tintOf(cur.fam)) : [232, 195, 106];
+  const cool = [143, 180, 255];
+  g.clearRect(0, 0, W, H);
+  g.globalCompositeOperation = "lighter";
+  for (let L = 0; L < LINES; L++) {
+    const mix = L / (LINES - 1), col = tint.map((c, j) => Math.round(c * (1 - mix) + cool[j] * mix));
+    const amp = H * (0.16 + 0.06 * Math.sin(L * 1.7));
+    g.beginPath();
+    for (let x = 0; x <= W; x += 6) {
+      const u = x / W, k = Math.min(63, Math.floor(u * 48));
+      const env = 0.45 + 0.55 * Math.sin(Math.PI * u);
+      const boost = 1 + level[k] * 2.4;
+      const y = H * 0.5
+        + Math.sin(u * (5 + L * 0.6) + time * (0.35 + L * 0.07) + L) * amp * env * boost
+        + Math.sin(u * 13 - time * 0.6 + L * 2) * amp * 0.25 * env;
+      x ? g.lineTo(x, y) : g.moveTo(x, y);
+    }
+    g.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${0.30 + 0.22 * (1 - mix) + 0.25 * Math.min(1, level[8] * 2)})`;
+    g.lineWidth = 1.6;
+    g.stroke();
+  }
+  g.globalCompositeOperation = "source-over";
+}
+requestAnimationFrame(frame);
 </script>
 </body>
 </html>
